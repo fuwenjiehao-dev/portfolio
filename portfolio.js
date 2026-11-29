@@ -7,7 +7,7 @@
   };
   const insightCopy = {
     agent: "按原句调用核验工具，以只读查询复算金额。月份缺失时保留进度，补齐口径后继续；发布前重新检查证据。",
-    product: "月报里的数字差了 581.37 元。运营可以逐句对照原稿与复算值，并用另一种退款归属方式追查差异。"
+    product: "在 1,108 笔合成订单中，九月净销售额相差 581.37 元。运营可以对照原稿与复算值，查看退款按不同月份归属时，差额如何变化。"
   };
   const list = document.querySelector(".project-list");
   const roles = Array.from(document.querySelectorAll(".roles a"));
