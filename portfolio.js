@@ -2,64 +2,60 @@
   "use strict";
 
   const courseCopy = {
-    agent: "打开课伴保存的两页 NIST 技术报告，检查模型怎样按课程词表翻译，再跟随小课伴的跨页引用回到 PDF 的具体段落。",
-    product: "读到「95% 包含区间」时，点译段就能找到 PDF 上的那几行。再问小课伴它是否一定对称，沿两条出处读前后页的解释。"
+    agent: "我让多模态模型按页读取 PDF，把译段和原页位置一起保存。提问时，小课伴会结合选中的段落和相关页面，回答中的引用可以点回原文。",
+    product: "翻译里的术语和老师用的不一样时，读者需要看到原句。我把中英文放在同一读窗，让读者点一下就能固定对应段落，再决定要不要追问。"
   };
   const insightCopy = {
-    agent: "按原句调用核验工具，以只读查询复算金额。月份缺失时保留进度，补齐口径后继续；发布前重新检查证据。",
-    product: "在 1,108 笔合成订单中，九月净销售额相差 581.37 元。运营可以对照原稿与复算值，查看退款按不同月份归属时，差额如何变化。"
+    agent: "我用 LangGraph 串起定义检索、只读查询和人工澄清。原稿只写「本月」时，先保存已核完的结果，等运营补充月份后再接着核。",
+    product: "我把确认统计口径留给写月报的人。遇到两种退款算法，析证把两套结果都摆出来；遇到「销售下降是因为广告减少」这样的归因，会指出还缺什么依据。"
   };
-  const list = document.querySelector(".project-list");
-  const roles = Array.from(document.querySelectorAll(".roles a"));
+  const descriptions = {
+    agent: "郝富文杰的 Agent 开发作品。试读课伴的英文 PDF，再看析证如何查定义、复算一份电商月报。",
+    product: "郝富文杰的 AI 产品作品。试读课伴、查看析证的复核底稿，观看 FIELDWORK 的游戏反馈与结算。"
+  };
+  const main = document.getElementById("main");
+  const extra = document.getElementById("product-extra");
+  const jumpLinks = document.querySelectorAll("[data-jump]");
+  const roleLinks = document.querySelectorAll("nav.roles [data-role]");
+  let currentRole;
 
-  function course(role) {
-    const href = `https://coursecompanion.org/static/try/index.html?role=${role}`;
-    return `<article class="feature" data-project="course">
-      <div class="feature-copy">
-        <h2>课伴</h2><p class="purpose">英文 PDF 双语读窗</p>
-        <p class="description">${courseCopy[role]}</p>
-        <div class="actions"><a class="project-link primary" href="${href}">免登录试读两页 <span aria-hidden="true">→</span></a><a class="text-link" href="https://coursecompanion.org/">课伴官网</a></div>
-      </div>
-      <figure class="course-visual"><a href="${href}" aria-label="进入课伴双语试读"><img src="./media/course-public.png" width="1440" height="900" alt="课伴双页读窗，左侧为 NIST 报告原页，右侧为课伴保存的中文译文，同号段落同步高亮" fetchpriority="high"></a></figure>
-    </article>`;
-  }
-
-  function insight(role) {
-    return `<article class="project-row" data-project="insight">
-      <div class="row-copy"><p class="category">电商月报复核</p><h2>析证 <span lang="en">InsightDesk</span></h2><p>${insightCopy[role]}</p><a class="project-link arrow-link" href="https://fuwenjiehao-dev.github.io/insightdesk-portfolio/">观看演示与项目简报 <span aria-hidden="true">→</span></a></div>
-      <figure class="row-visual"><img src="./media/insight-workbench.png" width="1440" height="830" alt="析证在同一页展示待复核原稿和当月订单数据底账" loading="lazy"></figure>
-    </article>`;
-  }
-
-  function fieldwork() {
-    return `<article class="project-row" data-project="fieldwork">
-      <div class="row-copy"><p class="category">游戏交互与反馈</p><h2 lang="en">FIELDWORK</h2><p>看一轮 24 个信号的完整实机演示。圆环提示响应，叉号提示停手；结算分别记录正确判断、误触和遗漏。</p><a class="project-link arrow-link" href="./fieldwork/">观看实机演示与本轮结算 <span aria-hidden="true">→</span></a></div>
-      <figure class="row-visual"><video controls playsinline preload="none" poster="./fieldwork/media/signal.png" width="1440" height="900" aria-label="FIELDWORK 实机录屏，约 41 秒"><source src="./fieldwork/media/signal-run.mp4" type="video/mp4"><track kind="captions" label="中文画面说明" srclang="zh" src="./fieldwork/media/signal-run.zh.vtt"><a href="./fieldwork/media/signal-run.mp4">打开实机视频</a></video></figure>
-    </article>`;
-  }
-
-  let renderedRole;
   function render() {
-    const role = location.hash === "#product" ? "product" : "agent";
-    if (role === renderedRole) return;
-    renderedRole = role;
-    for (const link of roles) {
-      if (link.dataset.role === role) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
+    const route = /^#(agent|product)(?:\/(course|insight|fieldwork))?$/.exec(location.hash);
+    const role = route?.[1] || currentRole || "agent";
+    if (role !== currentRole) {
+      currentRole = role;
+      document.documentElement.dataset.role = role;
+      for (const link of roleLinks) {
+        if (link.dataset.role === role) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      }
+      for (const link of jumpLinks) {
+        link.hidden = link.dataset.jump === "fieldwork" && role !== "product";
+        link.href = "#" + role + "/" + link.dataset.jump;
+      }
+      for (const link of document.querySelectorAll("[data-trial]")) {
+        link.href = "https://coursecompanion.org/static/try/index.html?role=" + role;
+      }
+      document.querySelector("[data-insight]").href = "https://fuwenjiehao-dev.github.io/insightdesk-portfolio/?role=" + role;
+      document.querySelector('[data-copy="course"]').textContent = courseCopy[role];
+      document.querySelector('[data-copy="insight"]').textContent = insightCopy[role];
+      if (role === "product") extra.append(document.getElementById("fieldwork-template").content.cloneNode(true));
+      else extra.replaceChildren();
+      document.title = "郝富文杰的作品集 · " + (role === "agent" ? "Agent 开发" : "AI 产品经理");
+      document.querySelector('meta[name="description"]').content = descriptions[role];
     }
-    list.innerHTML = course(role) + insight(role) + (role === "product" ? fieldwork() : "");
-    const title = role === "product" ? "AI 产品经理" : "Agent 开发";
-    document.title = `郝富文杰 · ${title}作品集`;
-    document.querySelector('meta[name="description"]').content = role === "product"
-      ? "课伴、析证和 FIELDWORK 的产品体验、决策与运行样例。"
-      : "课伴与析证的试读体验、工具调用与可复核结果。";
+    const target = route?.[2] && document.getElementById(route[2]);
+    if (target) {
+      target.tabIndex = -1;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:"start"});
+    }
   }
-  window.addEventListener("hashchange", render);
-  window.addEventListener("pageshow", render);
   document.querySelector(".skip").addEventListener("click", event => {
     event.preventDefault();
-    document.querySelector("main").focus();
-    document.querySelector("main").scrollIntoView();
+    main.focus({preventScroll:true});
+    main.scrollIntoView();
   });
+  window.addEventListener("hashchange", render);
   render();
 })();
