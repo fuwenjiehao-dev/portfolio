@@ -2,8 +2,8 @@
   "use strict";
 
   const courseCopy = {
-    agent: "多模态模型按页翻译英文 PDF。跨页提问时，课伴组织相关页面的上下文，让读者沿答案引用回到原文。",
-    product: "读英文课件时，译文、公式和插图需要一起看。课伴把中英文放在同一读窗，跨页追问后也能点回依据。"
+    agent: "打开课伴保存的两页 NIST 技术报告，检查模型怎样按课程词表翻译，再跟随小课伴的跨页引用回到 PDF 的具体段落。",
+    product: "读到「95% 包含区间」时，点译段就能找到 PDF 上的那几行。再问小课伴它是否一定对称，沿两条出处读前后页的解释。"
   };
   const insightCopy = {
     agent: "按原句调用核验工具，以只读查询复算金额。月份缺失时保留进度，补齐口径后继续；发布前重新检查证据。",
@@ -18,9 +18,9 @@
       <div class="feature-copy">
         <h2>课伴</h2><p class="purpose">英文 PDF 双语读窗</p>
         <p class="description">${courseCopy[role]}</p>
-        <div class="actions"><a class="project-link primary" href="${href}">免登录试读两页讲义 <span aria-hidden="true">→</span></a><a class="text-link" href="https://coursecompanion.org/">课伴官网</a></div>
+        <div class="actions"><a class="project-link primary" href="${href}">免登录试读两页 <span aria-hidden="true">→</span></a><a class="text-link" href="https://coursecompanion.org/">课伴官网</a></div>
       </div>
-      <figure class="course-visual"><img src="./media/course-public.png" width="1082" height="880" alt="课伴的折射讲义样张，将光路和法线图与中英文说明放在一起" fetchpriority="high"></figure>
+      <figure class="course-visual"><a href="${href}" aria-label="进入课伴双语试读"><img src="./media/course-public.png" width="1440" height="900" alt="课伴双页读窗，左侧为 NIST 报告原页，右侧为课伴保存的中文译文，同号段落同步高亮" fetchpriority="high"></a></figure>
     </article>`;
   }
 
@@ -33,8 +33,8 @@
 
   function fieldwork() {
     return `<article class="project-row" data-project="fieldwork">
-      <div class="row-copy"><p class="category">游戏交互与反馈</p><h2 lang="en">FIELDWORK</h2><p>离线 FPS 练习器把一次信号判断拆成响应、停手、误触与遗漏。结算时，玩家可以看到哪些选择影响了这轮表现。</p><a class="project-link arrow-link" href="./fieldwork/">查看信号判断与结算 <span aria-hidden="true">→</span></a></div>
-      <figure class="row-visual"><img src="./fieldwork/media/signal.png" width="1440" height="900" alt="FIELDWORK 的信号判断画面，蓝绿色圆环出现在场景目标上方" loading="lazy"></figure>
+      <div class="row-copy"><p class="category">游戏交互与反馈</p><h2 lang="en">FIELDWORK</h2><p>看一轮 24 个信号的完整实机演示。圆环提示响应，叉号提示停手；结算分别记录正确判断、误触和遗漏。</p><a class="project-link arrow-link" href="./fieldwork/">观看实机演示与本轮结算 <span aria-hidden="true">→</span></a></div>
+      <figure class="row-visual"><video controls playsinline preload="none" poster="./fieldwork/media/signal.png" width="1440" height="900" aria-label="FIELDWORK 实机录屏，约 41 秒"><source src="./fieldwork/media/signal-run.mp4" type="video/mp4"><track kind="captions" label="中文画面说明" srclang="zh" src="./fieldwork/media/signal-run.zh.vtt"><a href="./fieldwork/media/signal-run.mp4">打开实机视频</a></video></figure>
     </article>`;
   }
 

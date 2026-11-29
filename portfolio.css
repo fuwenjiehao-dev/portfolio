@@ -36,7 +36,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid #
 .primary { display:inline-flex; min-height:44px; align-items:center; gap:16px; background:var(--green); color:white; padding:9px 16px; text-decoration:none; border-radius:2px; font-weight:600; }
 .primary:hover { background:#163b2d; }
 .text-link { font-size:14px; }
-.course-visual { background:#e9f0f3; border:1px solid #cad4d6; padding:14px clamp(12px,1.8vw,25px); }
+.course-visual { background:#e9f0f3; border:1px solid #cad4d6; }
+.course-visual a { display:block; }
 .course-visual img { display:block; width:100%; height:auto; max-height:385px; object-fit:contain; }
 .project-row { border-top:1px solid #a7b1a5; padding-block:32px; display:grid; grid-template-columns:1.12fr .88fr; gap:clamp(32px,6vw,90px); align-items:center; }
 .category { font-size:13px; color:var(--muted); margin-bottom:5px; }
@@ -44,7 +45,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid #
 .row-copy h2 span { font-weight:400; }
 .arrow-link { display:inline-flex; align-items:center; min-height:44px; gap:12px; margin-top:6px; font-size:14px; font-weight:600; }
 .row-visual { border:1px solid var(--line); overflow:hidden; }
-.row-visual img { width:100%; height:auto; display:block; }
+.row-visual img,.row-visual video { width:100%; height:auto; display:block; }
 footer { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:22px 0 30px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
 @media (max-width:740px) {
   .mast-inner,.page,footer { width:min(100% - 32px,620px); }
@@ -59,7 +60,6 @@ footer { display:flex; align-items:baseline; justify-content:space-between; gap:
   .purpose { font-size:23px; margin:4px 0 8px; }
   .description,.row-copy > p:not(.category) { font-size:15px; line-height:1.75; }
   .actions { margin-top:15px; }
-  .course-visual { padding:9px 12px; }
   .course-visual img { max-height:270px; }
   .project-row { grid-template-columns:1fr; gap:12px; padding-block:24px; }
   .row-visual { max-width:480px; }

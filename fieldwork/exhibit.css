@@ -2,6 +2,13 @@
 .exhibit h1 { font:600 clamp(40px,6vw,70px)/1.12 var(--serif); margin:0; letter-spacing:-.04em; }
 .subtitle { font:500 clamp(20px,2.5vw,28px)/1.4 var(--serif); margin-top:5px; }
 .lead { max-width:710px; font-size:16px; color:var(--muted); line-height:1.85; margin-block:14px 20px; }
+.recording { margin:0; }
+.recording video { display:block; width:100%; height:auto; aspect-ratio:8/5; background:#202725; }
+.recording figcaption { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.35rem 1rem; padding-block:10px; color:var(--muted); font-size:14px; line-height:1.65; }
+.recording video::cue { font-family:system-ui,sans-serif; }
+.frames { margin-block:12px; }
+.frames > summary { color:var(--green); cursor:pointer; padding-block:6px; }
+.frames[open] > summary { margin-bottom:10px; }
 .stage-links { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px; }
 .stage-links a { min-height:42px; display:inline-flex; align-items:center; padding:8px 16px; border:1px solid #9ca99d; color:var(--ink); text-decoration:none; font-size:14px; }
 .stage-links a[aria-current] { color:white; background:var(--green); border-color:var(--green); }

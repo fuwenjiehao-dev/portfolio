@@ -2,8 +2,11 @@
   "use strict";
   const choices = Array.from(document.querySelectorAll(".stage-links a"));
   const stages = Array.from(document.querySelectorAll(".stage"));
+  const frames = document.querySelector(".frames");
   function select() {
-    const active = stages.find(stage => "#" + stage.id === location.hash) || stages[0];
+    const linkedStage = stages.find(stage => "#" + stage.id === location.hash);
+    if (linkedStage) frames.open = true;
+    const active = linkedStage || stages[0];
     for (const stage of stages) stage.hidden = stage !== active;
     for (const choice of choices) {
       if (choice.hash === "#" + active.id) choice.setAttribute("aria-current", "true");
