@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="查看 FIELDWORK 游戏内的一轮信号判断与原生结算，同一组模拟操作的圆环、叉号和结果。">
+  <title>FIELDWORK · 信号判断与结算</title>
+  <link rel="stylesheet" href="../portfolio.css"><link rel="stylesheet" href="./exhibit.css">
+  <script defer src="./exhibit.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="mast-inner"><div class="identity"><strong>郝富文杰</strong><span>AI 产品作品集</span></div><a class="text-link" href="../#product">返回作品集</a></div></header>
+  <main class="page exhibit">
+    <h1 lang="en">FIELDWORK</h1><p class="subtitle">FPS 练习器 · 信号判断</p>
+    <p class="lead">一轮有 24 个信号。圆环出现时点击，叉号出现时停手。结算把误触与漏掉分开记录，让玩家在总分之外也能看见出错的方式。</p>
+    <nav class="stage-links" aria-label="选择实机画面">
+      <a href="#signal">圆环信号</a><a href="#hold">叉号信号</a><a href="#report">本轮结算</a>
+    </nav>
+    <section class="stage" id="signal" aria-label="圆环信号">
+      <figure><img src="./media/signal.png" width="1440" height="900" alt="游戏原始画面，右侧目标上方出现蓝绿色圆环"><figcaption>蓝绿色圆环出现，系统等待本次点击。</figcaption></figure>
+    </section>
+    <section class="stage" id="hold" aria-label="叉号信号">
+      <figure><img src="./media/hold.png" width="1440" height="900" alt="同一轮游戏画面，中间目标上方出现粉色叉号"><figcaption>粉色叉号出现，正确的选择是等它消失。两种信号同时用形状和颜色区分。</figcaption></figure>
+    </section>
+    <section class="stage" id="report" aria-label="本轮结算">
+      <figure><img src="./media/report.png" width="1440" height="900" alt="同一轮原生结算页，正确响应 16 次、正确停手 5 次、误击 1 次、漏靶 2 次"><figcaption>本轮模拟输入得到 2,030 分。16 次正确响应，5 次正确停手，1 次误触，2 次遗漏。命中用时中位数为 304 毫秒。</figcaption></figure>
+    </section>
+    <p class="scope">画面取自 Godot 4.6.3 运行的 Windows 离线原型 0.10.0。三张实机截图来自同一轮自动验证输入，数据用于展示反馈方式。</p>
+    <details class="credits"><summary>画面素材与署名</summary><p>0.10.0 的前景道具、手和目标模型由项目程序生成。场景使用 Poly Haven 的 CC0 材质与日间全景，扫描材质由 Rob Tuytel 制作，Kloofendal 全景由 Greg Zaal 制作。</p><p><a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy">全景来源</a>　<a href="https://polyhaven.com/license">Poly Haven 许可</a>　<a href="https://godotengine.org/license/">Godot 引擎许可</a></p></details>
+  </main>
+</body>
+</html>
