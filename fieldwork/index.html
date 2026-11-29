@@ -12,7 +12,7 @@
 <body>
   <header class="mast">
     <div class="wrap mast-inner">
-      <p class="identity"><strong>郝富文杰</strong><span>产品作品集</span></p>
+      <p class="identity"><strong>郝富文杰</strong><span>AI 产品经理作品集</span></p>
       <a href="../#product"><span aria-hidden="true">←</span> 返回作品集</a>
     </div>
   </header>
@@ -36,6 +36,11 @@
           <a href="./media/signal-run.mp4">打开实机视频</a>
         </video>
         <figcaption id="recording-caption"><span><b>41 秒</b> · 实机连续录制 · 中文字幕</span><a href="./media/signal-run.mp4">单独打开视频 <span aria-hidden="true">↗</span></a></figcaption>
+        <div class="chapters" aria-label="跳到录像片段">
+          <button type="button" data-seek="2"><time>00:02</time>圆环</button>
+          <button type="button" data-seek="10.2"><time>00:10</time>叉号</button>
+          <button type="button" data-seek="36.2"><time>00:36</time>结算</button>
+        </div>
       </figure>
       <section class="result" aria-labelledby="result-title">
         <h2 id="result-title">这一轮的结算</h2>
@@ -43,8 +48,8 @@
         <table aria-label="本轮两类信号与实际操作结果">
           <thead><tr><th scope="col">信号</th><th scope="col">点击</th><th scope="col">停手</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><span class="signal-mark ring" aria-hidden="true"></span>圆环</th><td><strong>16</strong>正确响应</td><td><strong>2</strong>遗漏</td></tr>
-            <tr><th scope="row"><span class="signal-mark cross" aria-hidden="true">×</span>叉号</th><td><strong>1</strong>误触</td><td><strong>5</strong>正确停手</td></tr>
+            <tr><th scope="row"><span class="signal-mark ring" aria-hidden="true"></span>圆环</th><td><strong>16</strong>正确响应</td><td class="miss"><strong>2</strong>遗漏</td></tr>
+            <tr><th scope="row"><span class="signal-mark cross" aria-hidden="true">×</span>叉号</th><td class="miss"><strong>1</strong>误触</td><td><strong>5</strong>正确停手</td></tr>
           </tbody>
         </table>
         <p class="result-foot">本轮得分 <b>1,900</b><br>命中用时中位数 <b>530 毫秒</b></p>

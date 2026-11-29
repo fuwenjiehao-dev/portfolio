@@ -21,6 +21,19 @@
       select();
     });
   }
+  const video = document.querySelector(".recording video");
+  for (const button of document.querySelectorAll("[data-seek]")) {
+    button.addEventListener("click", () => {
+      const t = Number(button.dataset.seek);
+      const go = () => { video.currentTime = t; video.play().catch(() => {}); };
+      if (video.readyState >= 1) go();
+      else {
+        video.preload = "auto";
+        video.addEventListener("loadedmetadata", go, {once: true});
+        video.load();
+      }
+    });
+  }
   window.addEventListener("popstate", select);
   window.addEventListener("hashchange", select);
   select();

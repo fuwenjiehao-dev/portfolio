@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="郝富文杰的个人项目。试读课伴的双语 PDF，跟着析证核对一份电商月报。">
-  <title>郝富文杰的作品集 · Agent 开发</title>
+  <meta name="theme-color" content="#f4f2eb">
+  <meta name="description" content="郝富文杰的 Agent 开发作品。免登录试读课伴的英文 PDF 双语读窗，再看析证如何查定义、复算一份电商月报。">
+  <title>郝富文杰 · 作品集 · Agent 开发</title>
+  <script>document.documentElement.dataset.role=/^#product/.test(location.hash)?"product":"agent"</script>
   <link rel="stylesheet" href="./portfolio.css">
   <script defer src="./portfolio.js"></script>
 </head>
@@ -13,89 +14,224 @@
   <a class="skip" href="#main">跳到作品</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <h1>郝富文杰<span class="mast-divider" aria-hidden="true"></span><span>个人作品集</span></h1>
-      <nav class="roles" aria-label="按岗位浏览">
-        <a href="#agent" data-role="agent" aria-current="page">Agent 开发</a>
-        <a href="#product" data-role="product">AI 产品经理</a>
-      </nav>
+      <p class="who"><strong>郝富文杰</strong><span>个人项目，AI 辅助开发</span></p>
+      <p class="role-tag"><span class="for-agent">应聘 · Agent 开发</span><span class="for-product">应聘 · AI 产品经理</span></p>
     </div>
   </header>
+
   <main id="main" tabindex="-1">
-    <nav class="wrap index" aria-label="本页作品">
-      <span>本页作品</span>
-      <a href="#agent/course" data-jump="course">课伴</a>
-      <a href="#agent/insight" data-jump="insight">析证</a>
-      <a href="#product/fieldwork" data-jump="fieldwork" hidden>FIELDWORK</a>
-    </nav>
-    <article id="course" class="course wrap" data-project="course" aria-labelledby="course-title">
-      <div class="course-heading">
-        <div class="course-titlegroup">
+    <div class="wrap lede">
+      <p class="for-agent">两个 Agent 项目。我在里面反复做同一件事：让模型说出的每句话都能追回出处，译文回到 PDF 原页，月报数字回到订单。</p>
+      <p class="for-product">三件个人项目。我在里面反复做同一件事：让使用者能自己核对，译文对原页，月报对订单，失误对信号。</p>
+      <nav class="index" aria-label="本页作品">
+        <a href="#agent/course" data-jump="course"><b>01</b>课伴</a>
+        <a href="#agent/insight" data-jump="insight"><b>02</b>析证</a>
+        <a href="#product/fieldwork" data-jump="fieldwork" class="for-product"><b>03</b>FIELDWORK</a>
+      </nav>
+    </div>
+
+    <!-- 01 课伴 -->
+    <article id="course" class="project course" aria-labelledby="course-title">
+      <div class="wrap course-top">
+        <div class="course-copy">
+          <p class="kicker"><b>01</b>英文 PDF 双语阅读器</p>
           <h2 id="course-title">课伴</h2>
-          <p class="course-type">英文 PDF 双语阅读器</p>
+          <p class="claim">对着老师给的原页，读中文。</p>
+          <p class="body">给读英文讲义和论文的学生。上传 PDF，中英文按段对应在同一个读窗里；点选一段可以问小课伴，回答里的引用能点回出处。</p>
+          <div class="actions">
+            <a class="btn" data-trial href="https://coursecompanion.org/static/try/index.html?role=agent">免登录试读两页<span aria-hidden="true">↗</span></a>
+            <a class="quiet" href="https://coursecompanion.org/">课伴官网</a>
+          </div>
+          <div class="try-hint">
+            <p>进去后，点右下角的小课伴，问这一句：</p>
+            <p class="q">「95% 包含区间一定左右对称吗？」</p>
+            <p>回答有两条出处，一条在原 PDF 第 27 页，一条在第 28 页。点第二条，读窗会翻到下一页并高亮那一段。</p>
+          </div>
         </div>
-        <div class="course-intro">
-          <p>给读英文讲义和论文的学生。上传 PDF，就能对着原页读中文译文。遇到没读懂的地方，可以点选一段问小课伴，再沿回答里的引用翻回出处。</p>
-          <div class="actions"><a class="read-link" data-trial href="https://coursecompanion.org/static/try/index.html?role=agent">免登录试读两页 <span aria-hidden="true">↗</span></a><a class="text-link" href="https://coursecompanion.org/">打开官网</a></div>
-        </div>
-      </div>
-      <div class="course-spread">
-        <figure class="read-window">
-          <a data-trial href="https://coursecompanion.org/static/try/index.html?role=agent" aria-label="打开图中这份 NIST 报告的课伴试读">
-            <img src="./media/course-public.png" width="1440" height="900" alt="课伴实际读窗。左侧 PDF 第 27 页的英文与右侧第 05 段中文同步高亮，中文保留课程指定的译名。" fetchpriority="high">
-          </a>
-          <figcaption><span>NIST Technical Note 1900</span><span>原 PDF 第 27 页 · 读窗实拍</span></figcaption>
+
+        <figure class="shot">
+          <div class="shot-frame">
+            <a data-trial href="https://coursecompanion.org/static/try/index.html?role=agent" aria-label="打开这份 NIST 报告的课伴试读">
+              <img src="./media/course-public.png" width="1440" height="900" alt="课伴读窗实拍。左侧是 NIST 报告原 PDF 第 27 页，右侧是中文译文，第 05 段在两边同号同色高亮，课程指定的译名标为红色。" fetchpriority="high">
+              <span class="pin" style="left:49.2%;top:39.9%" aria-hidden="true">1</span>
+              <span class="pin" style="left:49.2%;top:77%" aria-hidden="true">2</span>
+              <span class="pin" style="left:97.6%;top:72%" aria-hidden="true">3</span>
+            </a>
+          </div>
+          <figcaption>
+            <span class="src">读窗实拍 · NIST Technical Note 1900 · 原 PDF 第 27 页</span>
+            <ol class="notes">
+              <li><b>1</b>中 05 与英 05 同号同色。我把对应关系留在主读窗：碰到不熟的术语，读者往往只想核对那几行原文。</li>
+              <li><b>2</b>红字是课程词表指定的译名，比如把 coverage interval 译作「包含区间」。</li>
+              <li><b>3</b>小课伴。选中一段再问，回答带原页出处。</li>
+            </ol>
+          </figcaption>
         </figure>
-        <aside class="margin-note" aria-labelledby="term-title">
-          <h3 id="term-title">同一个术语，两种译法</h3>
-          <p class="term" lang="en">coverage interval</p>
-          <dl class="term-lines"><div><dt>未传词表</dt><dd>覆盖区间</dd></div><div><dt>使用课程词表</dt><dd><span>包含区间</span></dd></div></dl>
-          <p>我用同一份报告的两页做了对照。传入课程词表后，17 处指定术语中，采用课程译名的从 10 处增至 17 处。</p>
-        </aside>
       </div>
-      <div class="author-note">
-        <h3>我怎样做课伴</h3>
-        <p data-copy="course">我让多模态模型按页读取 PDF，把译段和原页位置一起保存。提问时，小课伴会结合选中的段落和相关页面，回答中的引用可以点回原文。</p>
-      </div>
-    </article>
-    <article id="insight" class="audit" data-project="insight" aria-labelledby="insight-title">
-      <div class="wrap audit-layout">
-        <div class="audit-copy">
-          <h2 id="insight-title">析证 <span lang="en">InsightDesk</span></h2>
-          <p class="project-type">电商月报复核 Agent</p>
-          <p class="intro">给准备交月报的电商运营。贴入月报原稿，析证逐句查指标定义，用订单和退款重算金额，把原句、复算值和查询依据整理成一份复核底稿。</p>
-          <p class="decision" data-copy="insight">我用 LangGraph 串起定义检索、只读查询和人工澄清。原稿只写「本月」时，先保存已核完的结果，等运营补充月份后再接着核。</p>
-          <a class="ink-link" data-insight href="https://fuwenjiehao-dev.github.io/insightdesk-portfolio/?role=agent">看 46 秒复核演示 <span aria-hidden="true">↗</span></a>
-        </div>
-        <figure class="ledger">
-          <figcaption><span>九月净销售额</span><span>月报复核摘录</span></figcaption>
-          <dl>
-            <div><dt>月报原稿</dt><dd>32,406.74</dd></div>
-            <div><dt>按订单所属月复算</dt><dd>31,825.37</dd></div>
-            <div class="variance"><dt>差额</dt><dd>581.37 <small>元</small></dd></div>
+
+      <div class="wrap course-proof">
+        <figure class="chat" aria-labelledby="chat-cap">
+          <figcaption id="chat-cap" class="label">试读里的预置问答</figcaption>
+          <p class="ask">95% 包含区间一定左右对称吗？</p>
+          <div class="answer">
+            <p>不一定。第 27 页给出常用近似：以估计值为中心，左右各取两倍标准不确定度。第 28 页说明，最短的包含区间可能不对称，尤其是被测量只能取非负值时。</p>
+            <ul class="cites" aria-label="出处">
+              <li><span>p.27</span>8b · 常用的 95% 近似</li>
+              <li><span>p.28</span>8c · 何时不对称</li>
+            </ul>
+          </div>
+          <p class="chat-foot">两条出处跨了一页。点引用回到原段，自己判断回答有没有说过头。</p>
+        </figure>
+
+        <figure class="terms" aria-labelledby="terms-cap">
+          <figcaption id="terms-cap" class="label">课程词表</figcaption>
+          <p class="term-en" lang="en">coverage interval</p>
+          <dl class="term-pair">
+            <div><dt>不传词表</dt><dd>覆盖区间</dd></div>
+            <div><dt>传入课程词表</dt><dd class="hit">包含区间</dd></div>
           </dl>
-          <p>改按退款发生月扣减，结果与原稿吻合。两种口径都留给运营核对。</p>
-          <small>演示使用 1,108 笔合成订单，在本地规则模式下运行。</small>
+          <div class="ticks" role="img" aria-label="17 处指定术语中，未传词表时 10 处采用课程译名，传入词表后 17 处全部采用">
+            <div class="tick-row"><span class="tick-name">不传词表</span><span class="tick-bar" style="--n:10"></span><b>10</b></div>
+            <div class="tick-row"><span class="tick-name">传入词表</span><span class="tick-bar" style="--n:17"></span><b>17</b></div>
+          </div>
+          <p class="fine">同一份报告的这两页里，共 17 处指定术语，数字是采用课程译名的次数。它只衡量术语采用，不代表整体翻译质量。</p>
         </figure>
       </div>
+
+      <div class="wrap how">
+        <section class="for-agent" aria-labelledby="course-agent-h">
+          <h3 id="course-agent-h">课伴一次问答经过的四步</h3>
+          <ol class="steps">
+            <li><b>按页读</b>多模态模型逐页读取 PDF。每段译文和它在原页上的位置一起保存。</li>
+            <li><b>核位置</b>只有对得上原页的段落才画对应框。试读 14 段里 12 段对上了，另外 2 段显示「待定位」，不硬配。</li>
+            <li><b>组上下文</b>提问时，选中的段落和相关页面一起交给小课伴。</li>
+            <li><b>带出处回答</b>引用写明页码和段号，点击回到原页并高亮。</li>
+          </ol>
+        </section>
+        <section class="for-product" aria-labelledby="course-pm-h">
+          <h3 id="course-pm-h">我在课伴里做的三个取舍</h3>
+          <ol class="steps">
+            <li><b>对照不另开窗</b>原文和译文在同一读窗里同号同色。查一个术语，不用切换页面。</li>
+            <li><b>宁可写「待定位」</b>试读 14 段里有 2 段对不上原纸，我让它显示待定位。读者靠这个框去核对，错框比没框更伤信任。</li>
+            <li><b>老师的译名优先</b>传入课程词表后，学生读到的术语和课堂上听到的一致。</li>
+          </ol>
+        </section>
+      </div>
     </article>
-    <div id="product-extra"></div>
-    <noscript><p class="wrap no-script-film" id="product"><a href="./fieldwork/">查看 AI 产品经理作品集中的 FIELDWORK 实机演示</a></p></noscript>
-  </main>
-  <template id="fieldwork-template">
-    <article class="film" id="fieldwork" data-project="fieldwork" aria-labelledby="fieldwork-title">
+
+    <!-- 02 析证 -->
+    <article id="insight" class="project insight" aria-labelledby="insight-title">
+      <div class="wrap insight-top">
+        <div class="insight-copy">
+          <p class="kicker"><b>02</b>电商月报复核 Agent</p>
+          <h2 id="insight-title">析证 <span lang="en">InsightDesk</span></h2>
+          <p class="claim">交月报之前，把每个数字核回订单。</p>
+          <p class="body">给交电商月报前需要核数的运营。贴入原稿，Agent 查指标定义，用订单和退款重新计算，最后交付一份底稿：原句、复算值和查询依据并排放着。</p>
+          <div class="actions">
+            <a class="btn" data-insight href="https://fuwenjiehao-dev.github.io/insightdesk-portfolio/?role=agent">看 46 秒复核录像<span aria-hidden="true">↗</span></a>
+            <a class="quiet" href="https://fuwenjiehao-dev.github.io/insightdesk-portfolio/%E6%9E%90%E8%AF%81_%E9%A1%B9%E7%9B%AE%E7%AE%80%E6%8A%A5_%E9%83%9D%E5%AF%8C%E6%96%87%E6%9D%B0.pdf">一页简报 PDF</a>
+          </div>
+        </div>
+
+        <figure class="sheet">
+          <figcaption><span>复核底稿 · 摘录</span><span class="stamp">口径待复核人确认</span></figcaption>
+          <p class="quote"><span>原稿</span>「2026-09 净销售额为 32,406.74 元」</p>
+          <table>
+            <caption class="sr">九月净销售额的两种复算方式</caption>
+            <thead><tr><th scope="col">退款归到哪个月</th><th scope="col" class="num">复算值（元）</th><th scope="col" class="num">与原稿</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">订单所属月</th><td class="num">31,825.37</td><td class="num diff">−581.37</td></tr>
+              <tr><th scope="row">退款发生月</th><td class="num">32,406.74</td><td class="num same">吻合</td></tr>
+            </tbody>
+          </table>
+          <p class="sheet-note">581.37 元不是谁算错了，而是两种退款归属方式之间的差额。我让析证把两条查询都放进底稿，用哪种口径由复核人决定。</p>
+          <p class="fine">录像使用 1,108 笔合成订单和本地规则。</p>
+        </figure>
+      </div>
+
+      <div class="wrap how">
+        <section class="for-agent" aria-labelledby="insight-agent-h">
+          <h3 id="insight-agent-h">析证怎样核一句话</h3>
+          <div class="flow" role="img" aria-label="流程：拆句，查指标定义，只读查询复算，判定写入底稿。遇到月份不明的句子时保存进度并请运营补充，补充后从同一句继续。交付前重跑底稿引用的查询。">
+            <span class="node">拆成可核的句子</span><span class="arrow" aria-hidden="true"></span>
+            <span class="node">查指标定义</span><span class="arrow" aria-hidden="true"></span>
+            <span class="node">只读查询复算</span><span class="arrow" aria-hidden="true"></span>
+            <span class="node end">判定，写入底稿</span>
+            <div class="branch">
+              <span class="node warn">原句只写「本月」</span><span class="arrow" aria-hidden="true"></span>
+              <span class="node">保存进度，问运营是哪个月</span><span class="arrow" aria-hidden="true"></span>
+              <span class="node">补充后从同一句继续</span>
+            </div>
+          </div>
+          <p class="tech">LangGraph 负责多步编排，SQLite 保存进度。交付前重跑底稿里引用的每条查询。真实模型路径适配 DeepSeek 官方 API；公开录像用本地规则跑，不调用模型。</p>
+        </section>
+        <section class="for-product" aria-labelledby="insight-pm-h">
+          <h3 id="insight-pm-h">我在析证里做的两个取舍</h3>
+          <ol class="steps two">
+            <li><b>口径留给人</b>两种退款归属都说得通，选哪种是业务约定，不是计算题。析证把两个结果和查询都摆出来，不替复核人选。</li>
+            <li><b>归因标「证据不足」</b>原稿写「销售下降是因为广告减少」，订单只能核实销售变化。析证把这句标为证据不足，请运营补充投放数据。</li>
+          </ol>
+        </section>
+        <a class="thumb" data-insight href="https://fuwenjiehao-dev.github.io/insightdesk-portfolio/?role=agent">
+          <img src="./media/insight-workbench.png" width="1440" height="830" alt="析证工作台：左侧是报告原稿输入框，右侧数据底账显示 2026-09 净销售额 31,825.37 元。" loading="lazy">
+          <span>工作台 · 打开案例页 ↗</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- 03 FIELDWORK，仅产品经理版本 -->
+    <article id="fieldwork" class="project field for-product" aria-labelledby="fieldwork-title">
       <div class="wrap">
-        <div class="film-heading"><div><h2 id="fieldwork-title" lang="en">FIELDWORK</h2><p class="project-type">Windows 离线 FPS 练习器</p></div>
-          <p>给想回看练习表现的第一人称射击游戏玩家。可以自由练习，也可以做一轮信号判断。圆环出现时点，叉号出现时停，结束后逐项查看哪里失分。</p></div>
-        <div class="film-body">
-          <figure><video controls playsinline preload="none" poster="./fieldwork/media/signal.png" width="1440" height="900" aria-label="FIELDWORK 约 41 秒连续实机录像">
-            <source src="./fieldwork/media/signal-run.mp4" type="video/mp4"><track kind="captions" srclang="zh" label="中文画面说明" src="./fieldwork/media/signal-run.zh.vtt" default>
-            <a href="./fieldwork/media/signal-run.mp4">打开实机视频</a></video>
-            <figcaption>同一轮连续实录 <span>24 个信号 · 模拟输入</span></figcaption></figure>
-          <aside class="film-note"><span class="time"><span aria-hidden="true">▶</span> 00:37</span><h3>结算时，<br>我把两种失误分开。</h3><p>点了该停的叉号，和漏掉该点的圆环，都会丢分，下一轮要练的却不同。录像里的这轮分别记录了 1 次误触和 2 次遗漏。</p><a class="ink-link" href="./fieldwork/">查看实机演示与结算 <span aria-hidden="true">↗</span></a></aside>
+        <div class="field-head">
+          <div>
+            <p class="kicker"><b>03</b>Windows 离线 FPS 练习器</p>
+            <h2 id="fieldwork-title" lang="en">FIELDWORK</h2>
+          </div>
+          <div>
+            <p class="claim">该停时误点，和该点时漏掉，分开算。</p>
+            <p class="body">给第一人称射击游戏玩家的离线练习器。可以自由练习，也可以做信号判断：蓝绿圆环出现时点击，粉色叉号出现时停手。两种失误都丢分，下一轮要练的却不一样。</p>
+          </div>
+        </div>
+        <div class="field-body">
+          <figure class="film">
+            <video id="field-video" controls playsinline preload="none" poster="./fieldwork/media/signal.png" width="1440" height="900" aria-label="FIELDWORK 约 41 秒连续实机录像，带中文字幕">
+              <source src="./fieldwork/media/signal-run.mp4" type="video/mp4">
+              <track kind="captions" srclang="zh" label="中文" src="./fieldwork/media/signal-run.zh.vtt" default>
+              <a href="./fieldwork/media/signal-run.mp4">打开实机视频</a>
+            </video>
+            <figcaption>
+              <span>同一轮连续实录 · 24 个信号 · 模拟输入</span>
+              <span class="chapters" aria-label="跳到录像片段">
+                <button type="button" data-seek="2"><time>00:02</time>圆环</button>
+                <button type="button" data-seek="10.2"><time>00:10</time>叉号</button>
+                <button type="button" data-seek="36.2"><time>00:36</time>结算</button>
+              </span>
+            </figcaption>
+          </figure>
+          <figure class="matrix">
+            <figcaption class="label">这一轮的结算</figcaption>
+            <table>
+              <caption class="sr">信号与操作的四种结果</caption>
+              <thead><tr><td></td><th scope="col">点了</th><th scope="col">停手</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><i class="ring" aria-hidden="true"></i>圆环</th><td><b>16</b>正确</td><td class="miss"><b>2</b>遗漏</td></tr>
+                <tr><th scope="row"><i class="cross" aria-hidden="true">×</i>叉号</th><td class="miss"><b>1</b>误触</td><td><b>5</b>正确停手</td></tr>
+              </tbody>
+            </table>
+            <p>描边的两格是两种失误。合成一个「错误次数」，玩家就看不出自己是点得太急，还是反应没跟上。</p>
+            <p class="fine">录像、中文字幕和结算来自同一轮：1,900 分，命中用时中位数 530 毫秒。</p>
+            <a class="quiet" href="./fieldwork/">案例页：关键画面与素材署名 →</a>
+          </figure>
         </div>
       </div>
     </article>
-  </template>
-  <footer><div class="wrap footer-inner"><p><strong>郝富文杰</strong><span>个人项目，AI 辅助开发</span></p><a href="mailto:fuwenjiehao@gmail.com">fuwenjiehao@gmail.com</a></div></footer>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p><strong>郝富文杰</strong> · 个人项目，AI 辅助开发</p>
+      <a href="mailto:fuwenjiehao@gmail.com">fuwenjiehao@gmail.com</a>
+    </div>
+  </footer>
 </body>
 </html>
